@@ -1,0 +1,16 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /data/
+
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /api/
+Disallow: /data/
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /data/
+
+Sitemap: https://esekgame.onrender.com/sitemap.xml

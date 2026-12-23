@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="EsekMario'da İnatçı Eşek ile 10 bölümde zıpla, saman topla, güçlendirmeleri kullan ve Kral Kurt'u yen. Ücretsiz platform oyunu.">
+<meta name="keywords" content="esekmario, esek mario, eşek mario, ücretsiz platform oyunu, tarayıcı oyunu, EsekGames">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://esekgame.onrender.com/games/esekmario/">
+<title>EsekMario | Ücretsiz Tarayıcı Platform Oyunu</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="EsekMario | Ücretsiz Tarayıcı Platform Oyunu">
+<meta property="og:description" content="EsekMario'da İnatçı Eşek ile 10 bölümde zıpla, saman topla, güçlendirmeleri kullan ve Kral Kurt'u yen. Ücretsiz platform oyunu.">
+<meta property="og:url" content="https://esekgame.onrender.com/games/esekmario/">
+<meta property="og:site_name" content="EsekGames">
+<meta property="og:image" content="https://esekgame.onrender.com/games/esekmario/esekmario-cover.png">
+<meta property="og:image:alt" content="EsekMario oyun kapağı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EsekMario | Ücretsiz Tarayıcı Platform Oyunu">
+<meta name="twitter:description" content="EsekMario'da İnatçı Eşek ile 10 bölümde zıpla, saman topla, güçlendirmeleri kullan ve Kral Kurt'u yen. Ücretsiz platform oyunu.">
+<meta name="twitter:image" content="https://esekgame.onrender.com/games/esekmario/esekmario-cover.png">
+<link rel="icon" type="image/png" href="/games/esekmario/esekmario-cover.png?v=2">
+<style>
+/* Stil Başlangıç */
+:root{color-scheme:dark}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+html,body{margin:0;width:100%;height:100%;min-height:100%;background:#000;font-family:system-ui,sans-serif;color:#fff;overflow:hidden}
+body{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh}
+#app{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;aspect-ratio:auto;background:#000;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+#ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;background:rgba(20,10,40,.78);text-align:center;padding:8px;overflow:auto}
+#ui.off{display:none}
+#ui>:first-child{margin-top:auto}#ui>:last-child{margin-bottom:auto}
+@media(max-width:600px){#ui{gap:4px;padding:4px}button{padding:5px 12px;font-size:12px;min-width:110px}h1{font-size:26px}h2{font-size:16px}p{font-size:10px}.lv{min-width:44px;padding:5px 8px}}
+h1{margin:0;font-size:clamp(28px,7vw,52px);color:#ffd23f;text-shadow:3px 3px #b5400b}
+h2{margin:0;font-size:clamp(18px,4vw,28px)}
+p{margin:2px;font-size:clamp(11px,2.4vw,15px)}
+button{font-size:clamp(13px,3vw,18px);padding:8px 22px;border:0;border-radius:10px;background:#ffd23f;color:#3a1a00;font-weight:700;cursor:pointer;min-width:150px}
+button:disabled{background:#555;color:#999}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:90%}
+.lv{min-width:60px;padding:8px 14px}
+#money{position:absolute;top:8px;right:12px;background:rgba(0,0,0,.6);padding:4px 12px;border-radius:20px;font-weight:700;color:#ffd23f;z-index:5}
+#money.off{display:none}
+#pzb{position:absolute;top:2px;right:4px;min-width:0;width:28px;height:26px;padding:0;font-size:14px;z-index:5}
+#pzb.off{display:none}
+#tc{position:fixed;bottom:10px;left:0;right:0;display:none;justify-content:space-between;padding:0 14px;pointer-events:none}
+#tc div{pointer-events:auto;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:26px}
+@media(pointer:coarse){#tc{display:flex}}
+/* Stil Bitiş */
+</style>
+    <script src="/context-menu.js?v=7"></script>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" width="800" height="448"></canvas>
+  <div id="money" class="off">🌾 0</div>
+  <div id="ui"><h1>EsekMario</h1><p>İnatçı Eşek ile 10 bölümde zıpla, saman topla, güçlendirmeleri kullan ve Kral Kurt'u yen. Ücretsiz tarayıcı platform oyunu.</p></div>
+  <button id="pzb" class="off" onclick="duraklat()">⏸</button>
+</div>
+<div id="tc">
+  <div style="display:flex;gap:10px"><div id="bl">◀</div><div id="br">▶</div></div>
+  <div id="bj">⬆</div>
+</div>
+<script>
+// Kayıt Başlangıç
+const T=32,R=14,W=800,H=448;
+let save={money:0,unlocked:1,best:0,sound:true,pw:{}};
+try{const s=localStorage.getItem('esekmario');if(s)save=Object.assign(save,JSON.parse(s));}catch(e){}
+function kaydet(){try{localStorage.setItem('esekmario',JSON.stringify(save));}catch(e){}}
+// Kayıt Bitiş
+
+// Ses Başlangıç
+let ac=null;
+function sesAc(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}}
+addEventListener('pointerdown',sesAc);addEventListener('keydown',sesAc); // ses motoru oyun başlamadan hazırlanır
+function beep(f,d){ // kısa ses efekti
+  if(!save.sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='square';
+    g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}
+}
+// Ses Bitiş
+
+// Girdi Başlangıç
+const k={l:0,r:0,j:0};
+const map={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'j',w:'j',' ':'j'};
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'||e.key==='p'){if(st==='play')duraklat();else if(st==='pause')devam();return;} // ESC ile durdur / devam
+  if(map[e.key]){k[map[e.key]]=1;e.preventDefault();}});
+addEventListener('keyup',e=>{if(map[e.key])k[map[e.key]]=0;});
+[['bl','l'],['br','r'],['bj','j']].forEach(([id,key])=>{
+  const b=document.getElementById(id);
+  b.addEventListener('pointerdown',e=>{k[key]=1;e.preventDefault();});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>k[key]=0));
+});
+// Girdi Bitiş
+
+// Menü Başlangıç
+const ui=document.getElementById('ui'),moneyEl=document.getElementById('money');
+const pzb=document.getElementById('pzb');
+const tcEl=document.getElementById('tc');
+function pz(v){tcEl.style.visibility=v?'visible':'hidden';if(v)pzb.classList.remove('off');else pzb.classList.add('off');}
+function panel(html){ui.innerHTML=html;ui.style.background='';ui.classList.remove('off');pz(false);}
+function geri(){if(st==='pause')durMenu();else anaMenu();}
+// Durdurma Başlangıç
+function duraklat(){
+  if(st!=='play')return;
+  st='pause';k.l=k.r=k.j=0;durMenu();
+}
+function durMenu(){ // durdurma ekranını çizer (Geri butonu da bunu kullanır)
+  para();
+  panel(`<h2>Duraklatıldı ⏸</h2><p>Bu bölümde toplanan: 🌾 ${lvc}/${lv.tot} | Toplam: 🌾 ${save.money}</p>
+  <button onclick="devam()">Devam Et</button><button onclick="market()">Market</button>
+  <button onclick="ayarlar()">Ayarlar</button><button onclick="cikis()">Oyundan Çık</button>`);
+}
+function devam(){st='play';gizle();pz(true);}
+// Durdurma Bitiş
+function gizle(){ui.classList.add('off');moneyEl.classList.add('off');}
+function para(){moneyEl.textContent='🌾 '+save.money;moneyEl.classList.remove('off');}
+function cikis(){location.href='/';}
+function anaMenu(){
+  st='menu';para();
+  panel(`<h1>EsekMario</h1><p>İnatçı Eşek ile 10 bölümde zıpla, saman topla, güçlendirmeleri kullan ve Kral Kurt'u yen.</p>
+  <button onclick="bolumler()">Oyna</button><button onclick="market()">Market</button>
+  <button onclick="ayarlar()">Ayarlar</button><button onclick="cikis()">Oyundan Çık</button>
+  <p>En yüksek skor: ${save.best}</p>`);
+}
+function bolumler(){
+  para();
+  let b='';for(let i=1;i<=10;i++)b+=`<button class="lv" ${i>save.unlocked?'disabled':''} onclick="basla(${i})">${i}</button>`;
+  panel(`<h2>Bölüm Seç</h2><div class="row">${b}</div><button onclick="anaMenu()">Geri</button>`);
+}
+// Menü Bitiş
+
+// Market Başlangıç
+const POW=[
+  {id:'jump',n:'Süper Zıplama',p:30,d:'Bir bölüm boyunca çok yüksek zıplarsın'},
+  {id:'speed',n:'Hız Çizmesi',p:30,d:'Bir bölüm boyunca hızlı koşarsın'},
+  {id:'life',n:'+2 Can',p:50,d:'Bir bölüm için 2 ekstra can'},
+  {id:'shield',n:'Kalkan',p:60,d:'Bir hasarı yok sayar'}];
+function market(){
+  para();
+  let h='';POW.forEach(o=>{
+    h+=`<div class="row"><p><b>${o.n}</b> - ${o.d}</p>
+    <button ${own(o.id)||save.money<o.p?'disabled':''} onclick="al('${o.id}')">${own(o.id)?'Alındı ✔':'🌾 '+o.p}</button></div>`;});
+  panel(`<h2>Market</h2><p>Toplanan saman: 🌾 ${save.money}${st==='pause'?' | Bu bölümde: 🌾 '+lvc:''}</p><p>Güçler sadece 1 oyunluktur${st==='pause'?' (hemen aktif olur)':''}.</p>${h}<button onclick="geri()">Geri</button>`);
+}
+function own(id){return st==='pause'?pw[id]:save.pw[id];}
+function al(id){
+  const o=POW.find(x=>x.id===id);
+  if(save.money>=o.p&&!own(id)){save.money-=o.p;
+    if(st==='pause'){pw[id]=1;if(id==='life')lives+=2;if(id==='shield')shield=true;}else save.pw[id]=1;
+    kaydet();beep(700,.15);market();}
+}
+// Market Bitiş
+
+// Ayarlar Başlangıç
+function sifirla(r){ // confirm() yerine iki adımlı onay
+  if(!r){ayarlar(1);return;}
+  save={money:0,unlocked:1,best:0,sound:true,pw:{}};kaydet();anaMenu();
+}
+function ayarlar(r){
+  para();
+  panel(`<h2>Ayarlar</h2>
+  <button onclick="save.sound=!save.sound;kaydet();ayarlar()">Ses: ${save.sound?'Açık':'Kapalı'}</button>
+  <button onclick="sifirla(${r?1:0})">${r?'Emin misin? Tekrar bas':'İlerlemeyi Sıfırla'}</button>
+  <p>Kontroller: ← → / A D ile yürü, Boşluk / ↑ ile zıpla, ESC ile durdur</p>
+  <button onclick="geri()">Geri</button>`);
+}
+// Ayarlar Bitiş
+
+// Seviye Üretimi Başlangıç
+const INFO=['Yeni: ? blokları ve checkpoint! Yaratıklara üstten zıpla.','Yeni: Uçurumlar ve borular!','Yeni: Dikenler!','Yeni: Daha hızlı yaratıklar!','Yeni: Basamaklar!','Yeni: Uçan yarasalar!','Yeni: Zıplayan yaratıklar, geniş uçurumlar!','Yeni: Buzlu zemin!','Yeni: Gece karanlığı!','FİNAL: Kral Kurt seni bekliyor!'];
+const SKY=['#6ec6ff','#8fd694','#ffb870','#b49cff','#7fe0d0','#ff8fa3','#f5d76e','#bfe6ff','#1a1a4a','#552233'];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let lvc=0,lv,pl,st='menu',pw={},cam=0,score=0,lives=3,time=0,fx=0,ft=0,shield=false,banner=0,dt=0,kp=0,jb=0,lvHit=false,cpOn=false,msgC='#ff6b6b',fr=0,yav=0,msg='',msgT=0,parts=[];
+function uret(n){
+  // Kurallar: uçurum en fazla 3 kare, platformlar zeminden 3 kare yukarıda, her engelden sonra 3-5 kare düz yol
+  const r=rng(n*977+13),len=80+n*14,g=[],coins=[],en=[];
+  for(let c=0;c<len;c++){g[c]=[];for(let y=0;y<R;y++)g[c][y]=y>=12?1:0;}
+  const solid=(c,y,t)=>{if(c>=0&&c<len)g[c][y]=t;};
+  const coin=(c,y)=>coins.push({x:c*T+8,y:y*T+6});
+  const arena=n==10?34:18;
+  let c=12;
+  while(c<len-arena){
+    const x=r();let w=2;
+    if(n>=2&&x<.2){ // uçurum
+      w=2+(n>=5&&r()<.5?1:0);
+      for(let i=0;i<w;i++){solid(c+i,12,0);solid(c+i,13,0);coin(c+i,8.6+Math.abs(i-(w-1)/2)*.5);}
+    }else if(n>=3&&x<.34){ // diken
+      w=1;solid(c,11,2);coin(c,8.5);w+=1;
+    }else if(x<.52){ // platform
+      w=3+Math.floor(r()*3);
+      for(let i=0;i<w;i++){solid(c+i,9,1);coin(c+i,8);}
+    }else if(n>=5&&x<.62){ // basamak
+      const h=[1,2,2,1];w=4;
+      for(let i=0;i<4;i++)for(let j=0;j<h[i];j++)solid(c+i,11-j,1);
+      coin(c+1.5,8.5);
+    }else if(x<.85){ // yaratık
+      const k2=n>=4&&r()<.4?2:1;
+      for(let q=0;q<k2;q++){
+        const t=n>=7&&r()<.4?2:(n>=6&&r()<.4?1:0);
+        en.push({t,x:(c+q*4)*T,y:t==1?(8.2+r()*.6)*T:12*T-26,w:28,h:26,vx:(.55+n*.03)*(r()<.5?-1:1),vy:0,hp:1,bx:(c+q*4)*T,by:(8.2+r()*.6)*T});
+      }
+      w=k2*4;
+    }else if(n>=2&&x<.93){ // boru (2 kare yüksek)
+      w=2;for(let i=0;i<2;i++)for(let j=0;j<2;j++)solid(c+i,11-j,5);coin(c+.5,8.6);
+    }else if(r()<.5){ // ? blokları: kafanla vur, saman çıksın
+      w=3;for(let i=0;i<3;i++)solid(c+i,8,3);
+    }else{for(let i=0;i<4;i++)coin(c+i,10);w=4;}
+    c+=w+3+Math.floor(r()*3);
+  }
+  // Checkpoint: bölümün ortasında düz zemin
+  const cp=Math.floor(len*.5);
+  for(let q=cp-3;q<=cp+3;q++){for(let y=0;y<12;y++)g[q][y]=0;g[q][12]=1;g[q][13]=1;}
+  const keep=o=>o.x<(cp-3)*T||o.x>(cp+4)*T;
+  const co=coins.filter(keep),en2=en.filter(keep);
+  if(n==10)en2.push({t:3,x:(len-26)*T,y:12*T-64,w:64,h:64,vx:-1,vy:0,hp:3,inv:0,bx:0,by:0});
+  const dec=[];for(let q=3;q<len-3;q++)if(r()<.1&&g[q][12]===1&&!g[q][11]&&!g[q][10])dec.push(q);
+  let bl=0;for(let q=0;q<len;q++)for(let y=0;y<R;y++)if(g[q][y]===3)bl++;
+  return{n,len,g,coins:co,en:en2,dec,cp,tot:co.length+bl,fx:(len-8)*T,t0:150+n*12};
+}
+// Seviye Üretimi Bitiş
+
+// Oyuncu Başlangıç
+function basla(n){
+  lv=uret(n);pw=save.pw;save.pw={};kaydet();
+  lives=3+(pw.life?2:0);shield=!!pw.shield;score=0;lvc=0;time=lv.t0;banner=240;parts=[];lvHit=false;cpOn=false;fr=0;yav=0;msgT=0;msgC='#ff6b6b';
+  resp();gizle();st='play';pz(true);
+}
+function resp(){pl={jt:0,dead:0,x:cpOn?lv.cp*T+4:64,y:9*T,w:24,h:28,vx:0,vy:0,g:false,f:1,inv:90,t:0};}
+function hit(o,g,len,ty){ // kutu çarpışma testi
+  for(let c=Math.floor(o.x/T);c<=Math.floor((o.x+o.w-1)/T);c++)
+    for(let y=Math.floor(o.y/T);y<=Math.floor((o.y+o.h-1)/T);y++){
+      if(c<0||c>=len)return ty==1;
+      if(y>=0&&y<R){const v=g[c][y];if(ty==1?(v===1||v>=3):v===ty)return true;}
+    }
+  return false;
+}
+function blok(o){ // kafayla ? bloğuna vurunca saman çıkar
+  const row=Math.floor(o.y/T);
+  for(let c=Math.floor(o.x/T);c<=Math.floor((o.x+o.w-1)/T);c++)
+    if(lv.g[c]&&lv.g[c][row]===3){lv.g[c][row]=4;save.money++;score+=10;lvc++;beep(900,.08);break;}
+}
+function fiz(o,vx,vy){ // hareket + çarpışma
+  const L=lv;o.g=false;
+  o.x+=vx;if(hit(o,L.g,L.len,1)){o.x-=vx;o.hitx=true;}else o.hitx=false;
+  o.y+=vy;
+  if(hit(o,L.g,L.len,1)){
+    if(vy>0){o.y=Math.floor((o.y+o.h)/T)*T-o.h-.01;o.g=true;}else{if(o===pl)blok(o);o.y=(Math.floor(o.y/T)+1)*T;}
+    o.vy=0;
+  }
+}
+function oldu(sessiz){ // can kaybı: önce ölüm animasyonu oynar
+  if(st!=='play')return;
+  lvHit=true;
+  lives--;beep(120,.4);
+  if(sessiz){sonuc();return;}
+  st='dying';dt=0;pl.vy=-8;pl.dead=1;
+}
+function sonuc(){ // animasyon bitince respawn veya oyun sonu
+  if(lives<=0){st='over';panel(`<h2>Canın bitti! 😢</h2><p>Skor: ${score}</p><button onclick="basla(${lv.n})">Tekrar Dene</button><button onclick="bolumler()">Bölümler</button>`);}
+  else{resp();time=lv.t0;st='play';}
+}
+function hasar(){
+  if(pl.inv>0)return;
+  lvHit=true;
+  if(shield)shield=false,vurus('Kalkan kırıldı!');                          // kalkan: sadece kalkan gider
+  else if(pw.jump||pw.speed){pw.jump=0;pw.speed=0;vurus('Güçler gitti!');} // güç varsa güç gider, can gitmez
+  else oldu();
+}
+function vurus(m){ // Mario gibi: kısa donma, bir süre yavaşlama ve dokunulmazlık
+  pl.inv=120;fr=30;yav=150;msg=m;msgT=110;msgC='#ff6b6b';beep(300,.2);
+}
+// Oyuncu Bitiş
+
+// Düşmanlar Başlangıç
+function guncelle(){
+  if(st==='final'){ft++;return;}
+  if(st==='dying'){dt++;ft++;if(dt>25){pl.vy+=.38;pl.y+=pl.vy;}if(pl.y>H+60)sonuc();return;} // Mario tarzı ölüm
+  if(st!=='play')return;
+  if(fr>0){fr--;ft++;return;} // hasar anında kısa donma
+  const p=pl,L=lv,ice=L.n==8;
+  const ax=k.r-k.l,sp=(pw.speed?3:2.2)*(yav>0?.6:1);   // Mario yürüme hızı ~1.5px/kare (2x ölçekte ~3), kademeli hızlanır
+  const ac=ice?.06:(p.g?.2:.13);
+  if(ax){const turn=(ax*p.vx<0)?2:1;p.vx+=ax*ac*turn;p.vx=Math.max(-sp,Math.min(sp,p.vx));p.f=ax;}
+  else p.vx*=p.g?(ice?.985:.8):.98;
+  if(Math.abs(p.vx)<.05)p.vx=0;
+  // Kolay kontrol: kenardan düştükten sonra kısa süre zıplama (coyote) ve erken basma tamponu
+  p.cy=p.g?7:(p.cy||0)-1;
+  if(k.j&&!kp)jb=8;else jb--;
+  kp=k.j;
+  if(jb>0&&p.cy>0){p.vy=pw.jump?-9.6:-8.2;jb=0;p.cy=0;p.jt=4;beep(500,.1);}
+  // Mario gibi: tuşu basılı tutarsan süzülür, bırakınca zıplama kısalır
+  const gr=p.vy<0?((k.j||p.jt>0)?.26:.6):(k.j?.2:.3);
+  if(p.jt>0)p.jt--;   // düşerken tuş basılıysa süzül
+  p.vy=Math.min(p.vy+gr,k.j&&p.vy>0?4.5:7);
+  fiz(p,p.vx,p.vy);
+  if(p.x<0)p.x=0;
+  if(p.inv>0)p.inv--;
+  p.t+=Math.abs(p.vx)*.2;
+  if(p.y>H+40)oldu(true);
+  if(hit({x:p.x+4,y:p.y+4,w:p.w-8,h:p.h-4},L.g,L.len,2))hasar();
+  cam=Math.max(0,Math.min(p.x-W/3,L.len*T-W));
+  if(!cpOn&&p.x>=L.cp*T){cpOn=true;msg='Checkpoint alındı!';msgC='#7CFC00';msgT=110;beep(1200,.15);} // ölünce burada doğarsın
+  for(const c of L.coins)if(!c.got&&Math.abs(c.x-p.x)<24&&Math.abs(c.y-p.y)<28){c.got=1;lvc++;save.money++;score+=10;beep(900,.08);}
+  for(const e of L.en){
+    if(e.dead)continue;
+    if(e.t==1){e.x=e.bx+Math.sin(ft/40+e.bx)*60;e.y=e.by+Math.sin(ft/20+e.bx)*30;}
+    else{
+      e.vy=Math.min(e.vy+.55,13);
+      if(e.t==2&&e.g&&Math.random()<.02)e.vy=-9;
+      const ahead={x:e.x+(e.vx>0?e.w+2:-2),y:e.y+e.h+4,w:1,h:1};
+      fiz(e,e.vx,e.vy);
+      if(e.hitx||(e.g&&!hit(ahead,L.g,L.len,1)))e.vx*=-1;
+      if(e.y>H+50)e.dead=1;
+      if(e.inv>0)e.inv--;
+    }
+    if(p.x<e.x+e.w-3&&p.x+p.w>e.x+3&&p.y<e.y+e.h&&p.y+p.h>e.y+2){
+      if(p.vy>0&&p.y+p.h-e.y<24){
+        if(!(e.inv>0)){e.hp--;e.inv=40;score+=100;beep(600,.1);if(e.hp<=0){e.dead=1;if(e.t==3)score+=1000;}}
+        p.vy=k.j?-7.5:-5.5;
+      }else hasar();
+    }
+  }
+  ft++;if(banner>0)banner--;if(msgT>0)msgT--;if(yav>0)yav--;
+  time-=1/60;if(time<=0){oldu();time=L.t0;}
+  const boss=L.en.find(e=>e.t==3);
+  if(p.x>L.fx&&(!boss||boss.dead))bitir();
+}
+function bitir(){
+  score+=Math.floor(time)*5;
+  save.money+=20;save.best=Math.max(save.best,score);
+  save.unlocked=Math.max(save.unlocked,Math.min(10,lv.n+1));
+  save.pw={};const tasi=!lvHit&&(pw.jump||pw.speed||shield); // hiç hasar almadıysan güçler sonraki bölüme geçer
+  if(tasi){if(pw.jump)save.pw.jump=1;if(pw.speed)save.pw.speed=1;if(shield)save.pw.shield=1;}
+  kaydet();beep(1000,.4);
+  if(lv.n==10){st='final';ft=0;panel('');ui.classList.add('off');return;}
+  st='win';para();
+  panel(`<h2>Bölüm ${lv.n} Tamam! 🎉</h2><p>Skor: ${score} | +20 🌾 bonus</p>${tasi?'<p>Hasar almadın! Güçlerin sonraki bölümde de geçerli ✨</p>':''}
+  <button onclick="basla(${lv.n+1})">Sonraki Bölüm</button><button onclick="bolumler()">Bölümler</button>`);
+}
+// Düşmanlar Bitiş
+
+// Çizim Başlangıç
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+function esek(px,py,f,t,s,m,air,dead){ // eşek karakteri: yürüme, zıplama ve ölüm animasyonlu
+  x.save();x.translate(px,py+(dead?28*s:0));x.scale(f*s,dead?-s:s);
+  const b=Math.sin(t)*4,bob=m?-Math.abs(Math.sin(t))*2:0;
+  x.fillStyle='#6d6d7a';
+  if(air){x.fillRect(-6,20,9,5);x.fillRect(8,20,9,5);}   // zıplarken bacaklar toplanır
+  else if(dead){x.fillRect(-6,16,5,10);x.fillRect(10,16,5,10);}
+  else{x.fillRect(-4,22,5,6+b);x.fillRect(8,22,5,6-b);}  // yürürken bacaklar sallanır
+  x.translate(0,bob);
+  x.fillStyle='#8a8a9a';x.fillRect(-8,8,24,16);
+  x.fillRect(10,0,14,12);
+  x.fillStyle='#bbb';x.fillRect(18,6,8,7);
+  const ea=air?-3:0;
+  x.fillStyle='#8a8a9a';x.fillRect(11,-9+ea,4,10);x.fillRect(17,-9+ea,4,10);
+  x.fillStyle='#e07a9a';x.fillRect(12,-7+ea,2,6);
+  x.fillStyle='#000';
+  if(dead){x.fillRect(16,2,6,2);x.fillRect(18,0,2,6);}else x.fillRect(17,3,3,3);
+  x.fillStyle='#d22';x.fillRect(8,0,15,3);x.fillRect(-8,6,24,3);
+  x.restore();
+}
+function ciz(){
+  if(st==='menu'||st==='market'){x.fillStyle='#5c3a8a';x.fillRect(0,0,W,H);esek(380,300,1,ft/10,3);ft++;return;}
+  if(!lv)return;
+  const L=lv,n=L.n;
+  if(st==='final'){final();return;}
+  x.fillStyle=SKY[n-1];x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.7)';
+  for(let i=0;i<8;i++){const cx=((i*260-cam*.3)%(W+200)+W+200)%(W+200)-100;x.beginPath();x.arc(cx,60+i%3*40,28,0,7);x.arc(cx+30,66+i%3*40,22,0,7);x.fill();}
+  x.fillStyle='rgba(30,120,50,.35)'; // arka plan tepeleri
+  for(let i=0;i<6;i++){const hx=((i*330-cam*.5)%(W+400)+W+400)%(W+400)-200;x.beginPath();x.arc(hx,384,80+(i%3)*25,Math.PI,0);x.fill();}
+  x.save();x.translate(-cam,0);
+  const c0=Math.floor(cam/T),c1=Math.min(L.len-1,c0+27);
+  for(let c=c0;c<=c1;c++)for(let y=0;y<R;y++){
+    const t=L.g[c][y];if(!t)continue;
+    if(t==1){x.fillStyle=n==8?'#bfe9ff':'#8b5a2b';x.fillRect(c*T,y*T,T,T);
+      if(!L.g[c][y-1]){x.fillStyle=n==8?'#fff':'#3fa83f';x.fillRect(c*T,y*T,T,7);}}
+    else if(t==3||t==4){x.fillStyle=t==3?'#f0b429':'#8b6b3a';x.fillRect(c*T,y*T,T,T);x.strokeStyle='#7a4a00';x.lineWidth=2;x.strokeRect(c*T+1,y*T+1,T-2,T-2);
+      if(t==3){x.fillStyle='#fff';x.font='bold 20px sans-serif';x.textAlign='center';x.fillText('?',c*T+16,y*T+24);}}
+    else if(t==5){x.fillStyle='#2fa84f';x.fillRect(c*T,y*T,T,T);x.fillStyle='#6fe08a';x.fillRect(c*T+3,y*T,5,T);x.fillStyle='#1f7a38';x.fillRect(c*T+T-6,y*T,6,T);
+      if(!L.g[c][y-1]){x.fillStyle='#1f7a38';x.fillRect(c*T-2,y*T,T+4,5);}}
+    else{x.fillStyle='#ddd';for(let i=0;i<3;i++){x.beginPath();x.moveTo(c*T+i*11,(y+1)*T);x.lineTo(c*T+i*11+5,y*T+4);x.lineTo(c*T+i*11+11,(y+1)*T);x.fill();}}
+  }
+  for(const d of L.dec){x.fillStyle='#2e9e3a';x.beginPath();x.arc(d*T+10,12*T,11,Math.PI,0);x.arc(d*T+24,12*T,15,Math.PI,0);x.fill();} // çalılar
+  for(const c of L.coins)if(!c.got){x.save();x.translate(c.x+8,c.y+8+Math.sin(ft/12+c.x)*2);   // saman balyası
+    x.fillStyle='#e3b93c';x.fillRect(-9,-7,18,14);x.strokeStyle='#a8801f';x.lineWidth=1;
+    for(let i=-6;i<=6;i+=4){x.beginPath();x.moveTo(i,-7);x.lineTo(i+2,7);x.stroke();}
+    x.fillStyle='#8b5a2b';x.fillRect(-9,-1,18,3);x.restore();}
+  const cx2=L.cp*T;x.fillStyle='#eee';x.fillRect(cx2,8*T,4,4*T);x.fillStyle=cpOn?'#3c3':'#e22';x.fillRect(cx2+4,8*T,26,16); // checkpoint bayrağı
+  // bayrak ve kale
+  x.fillStyle='#eee';x.fillRect(L.fx,6*T,5,6*T);x.fillStyle='#e22';x.fillRect(L.fx+5,6*T,30,18);
+  x.fillStyle='#777';x.fillRect(L.fx+100,8*T,90,4*T);x.fillStyle='#333';x.fillRect(L.fx+130,10*T,30,2*T);
+  for(const e of L.en){
+    if(e.dead)continue;
+    if(e.t==3){x.fillStyle=e.inv>0&&ft%6<3?'#fff':'#444';x.fillRect(e.x,e.y,e.w,e.h);x.fillStyle='#f22';x.fillRect(e.x+12,e.y+14,10,8);x.fillRect(e.x+40,e.y+14,10,8);
+      x.fillStyle='#444';x.fillRect(e.x+6,e.y-14,12,16);x.fillRect(e.x+46,e.y-14,12,16);}
+    else if(e.t==1){x.fillStyle='#331a44';x.fillRect(e.x,e.y+6,e.w,12);x.fillRect(e.x-8,e.y+(ft%20<10?0:10),10,8);x.fillRect(e.x+e.w-2,e.y+(ft%20<10?0:10),10,8);x.fillStyle='#f55';x.fillRect(e.x+6,e.y+9,4,4);x.fillRect(e.x+18,e.y+9,4,4);}
+    else{x.fillStyle=e.t==2?'#a3226b':'#a0522d';x.fillRect(e.x,e.y,e.w,e.h-6);x.fillStyle='#eee';x.fillRect(e.x+5,e.y+6,6,6);x.fillRect(e.x+17,e.y+6,6,6);
+      x.fillStyle='#000';x.fillRect(e.x+7,e.y+8,3,3);x.fillRect(e.x+19,e.y+8,3,3);x.fillStyle='#432';x.fillRect(e.x+2+(ft%20<10?0:4),e.y+e.h-6,8,6);x.fillRect(e.x+16-(ft%20<10?0:4),e.y+e.h-6,8,6);}
+  }
+  if(st==='dying'||!(pl.inv>0&&ft%6<3))esek(pl.x+pl.w/2-8,pl.y,pl.f,pl.t,1,pl.g&&Math.abs(pl.vx)>.3,!pl.g,pl.dead);
+  if(shield){x.strokeStyle='#4df';x.lineWidth=3;x.beginPath();x.arc(pl.x+12,pl.y+14,24,0,7);x.stroke();}
+  x.restore();
+  if(n==9){const gr=x.createRadialGradient(pl.x-cam+12,pl.y+14,40,pl.x-cam+12,pl.y+14,230);
+    gr.addColorStop(0,'rgba(0,0,20,0)');gr.addColorStop(1,'rgba(0,0,20,.93)');x.fillStyle=gr;x.fillRect(0,0,W,H);}
+  // HUD
+  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,W,30);
+  x.fillStyle='#fff';x.font='bold 16px sans-serif';x.textAlign='left';
+  x.fillText('Bölüm '+n+'  ❤ '+lives+'  Skor '+score+'  ⏱ '+Math.ceil(time)+'  🌾 '+lvc+'/'+L.tot,10,21);
+  x.textAlign='right';x.fillText('Toplam 🌾 '+save.money,W-40,21);
+  // İlerleme çubuğu (Mario gibi): bitişe ne kadar kaldı
+  const bx=200,bw=400,by=38,pr=Math.max(0,Math.min(1,pl.x/L.fx));
+  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(bx-10,31,bw+20,14);
+  x.fillStyle='#666';x.fillRect(bx,by,bw,4);x.fillStyle='#ffd23f';x.fillRect(bx,by,bw*pr,4);
+  x.fillStyle=cpOn?'#7CFC00':'#fff';x.fillRect(bx+bw*(L.cp*T/L.fx)-1,34,2,10);
+  x.fillStyle='#8a8a9a';x.beginPath();x.arc(bx+bw*pr,by+2,6,0,7);x.fill();
+  x.textAlign='center';x.font='12px sans-serif';x.fillText('🏁',bx+bw+4,43);
+  if(msgT>0){x.textAlign='center';x.font='bold 20px sans-serif';x.fillStyle=msgC;x.fillText(msg,W/2,130);}
+  if(banner>0){x.textAlign='center';x.font='bold 22px sans-serif';x.fillStyle='#ffd23f';x.fillText(INFO[n-1],W/2,80);
+    x.font='15px sans-serif';x.fillStyle='#fff';x.fillText((pw.jump?'Süper Zıplama ':'')+(pw.speed?'Hız ':'')+(pw.life?'+2Can ':'')+(pw.shield?'Kalkan':''),W/2,104);}
+}
+// Çizim Bitiş
+
+// Final Başlangıç
+const HIK=["Kral Kurt yere yığıldı ve Altın Saman Balyası sonunda Eşek'in oldu.","Eşek Mario köyüne döndü, kurumuş tarlalar yeniden yeşerdi.","Bütün hayvanlar üç gün üç gece bayram yaptı.","Eşek köyün kahramanı oldu, kimse ona bir daha inatçı demedi...","...en azından yüzüne."];
+function final(){
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#10103a');g.addColorStop(1,'#ff9a5a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#2f7d32';x.fillRect(0,380,W,70);
+  if(ft%25==0)for(let i=0;i<30;i++){const a=Math.random()*7,s=1+Math.random()*3,bx=100+Math.random()*600,by=60+Math.random()*120;
+    parts.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60,c:`hsl(${Math.random()*360},90%,60%)`});}
+  parts=parts.filter(q=>q.l-->0);
+  for(const q of parts){q.x+=q.vx;q.y+=q.vy;q.vy+=.04;x.fillStyle=q.c;x.fillRect(q.x,q.y,3,3);}
+  esek(360,330-Math.abs(Math.sin(ft/12))*40,1,ft/6,3);
+  x.fillStyle='#ffd23f';x.fillRect(470,325,44,32);x.fillStyle='#b5400b';x.fillRect(470,337,44,5);
+  x.textAlign='center';x.fillStyle='#fff';x.font='bold 20px sans-serif';
+  const idx=Math.min(HIK.length,Math.floor(ft/220));
+  for(let i=0;i<idx;i++)x.fillText(HIK[i],W/2,150+i*30);
+  if(idx>=HIK.length&&ft>1200){x.font='bold 54px sans-serif';x.fillStyle='#ffd23f';x.fillText('SON',W/2,70);
+    if(ui.classList.contains('off')){para();panel(`<h2>Tebrikler! EsekMario bitti 🎉</h2><p>Skor: ${score}</p><button onclick="anaMenu()">Ana Menü</button>`);ui.style.background='rgba(0,0,0,.2)';}}
+}
+// Final Bitiş
+
+// Döngü Başlangıç
+function dongu(){guncelle();ciz();requestAnimationFrame(dongu);}
+anaMenu();dongu();
+// Döngü Bitiş
+</script>
+<script src="/presence.js" data-game="esekmario"></script>
+</body>
+</html>

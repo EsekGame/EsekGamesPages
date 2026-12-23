@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakımda | EsekGames</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { min-height: 100%; }
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            background: radial-gradient(circle at 50% 0%, #16222f, #0b1118 60%);
+            color: #e8eef5;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+        .bakim-box {
+            width: 100%;
+            max-width: 460px;
+            padding: 36px 28px;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 18px;
+            background: rgba(17, 24, 33, 0.92);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            text-align: center;
+        }
+        .bakim-icon { font-size: 52px; line-height: 1; margin-bottom: 14px; }
+        .bakim-box h1 {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            margin-bottom: 10px;
+            color: #fca5a5;
+        }
+        .bakim-box p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #b6c2cf;
+            margin-bottom: 10px;
+        }
+        .bakim-box p strong { color: #e8eef5; }
+        .bakim-home {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 13px 26px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #35b979, #25a965);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 900;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .bakim-home:hover { background: linear-gradient(135deg, #47d28c, #2fba70); transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+    <main class="bakim-box">
+        <div class="bakim-icon" aria-hidden="true">🚧</div>
+        <h1>Bakımda</h1>
+        <p><strong id="oyunAdi">Bu online oyun</strong> şu an bakımda.</p>
+        <p>Online oyunların sunucusu geçici olarak kapalı. Sunucu tekrar açılınca bu oyunlar burada oynanabilir olacak.</p>
+        <p>Tek kişilik oyunlar şimdi de oynanabilir.</p>
+        <a class="bakim-home" href="/">Ana Sayfaya Dön</a>
+    </main>
+    <script>
+        (function () {
+            var ad = new URLSearchParams(location.search).get("oyun");
+            if (ad) document.getElementById("oyunAdi").textContent = ad;
+        })();
+    </script>
+</body>
+</html>

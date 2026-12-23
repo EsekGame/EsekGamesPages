@@ -1,0 +1,11 @@
+node_modules
+.git
+tests
+research
+data
+*.log
+.gitignore
+gitignore
+# GrabPack'in 205 MB'lik WebGL verisi Railway yukleme sinirini (100 MB) asiyor.
+# Bu oyun masaustu uygulamasinin icinde cevrimdisi olarak durur.
+games/grabpack

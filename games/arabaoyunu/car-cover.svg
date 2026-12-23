@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">Araba Sürüş 3D</title><desc id="desc">Neon ışıklı şehir yolunda kırmızı spor araba</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#112f55"/><stop offset=".52" stop-color="#37698a"/><stop offset="1" stop-color="#f08a64"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#313a4a"/><stop offset="1" stop-color="#090d16"/></linearGradient>
+ <linearGradient id="car" x2="0" y2="1"><stop stop-color="#ff776c"/><stop offset="1" stop-color="#a60f24"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffbf71" stop-opacity=".7"/><stop offset="1" stop-color="#ffbf71" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<rect width="960" height="540" fill="url(#sky)"/><circle cx="630" cy="228" r="175" fill="url(#glow)"/>
+<g fill="#142338" opacity=".9"><path d="M0 271h75V137h55v134h58V184h69v87h64V115h58v156h62V173h74v98h69V128h52v143h68V191h68v80h75v104H0z"/><path d="M38 157h12v10H38zm90 33h13v9h-13zm132 20h12v10h-12zm121-66h12v10h-12zm144 52h13v10h-13zm127-53h12v10h-12zm115 62h14v10h-14zm113 10h13v10h-13z" fill="#ffc777" opacity=".7"/></g>
+<path d="M0 324h960v216H0z" fill="#172333"/><path d="M0 364 340 310h278l342 54v176H0z" fill="url(#road)"/>
+<path d="M466 329h17l-6 49h-20zm-14 82h20l-5 54h-23zm-17 91h24l-3 38h-26z" fill="#ffd782" opacity=".9"/>
+<path d="M100 352h2m740 0h2" stroke="#ffbd74" stroke-width="5" opacity=".8"/>
+<g transform="translate(482 365)">
+ <ellipse cx="0" cy="104" rx="210" ry="25" fill="#000" opacity=".55" filter="url(#blur)"/>
+ <path d="M-184 56q10-39 43-50l54-14 39-44q18-19 49-21h78q34 2 50 22l37 45 55 15q30 9 39 47l-8 39q-7 13-23 14h-35q-5-44-51-44t-53 44h-148q-5-44-51-44t-53 44h-31q-18-1-24-14z" fill="url(#car)" stroke="#ffd9bf" stroke-opacity=".6" stroke-width="4"/>
+ <path d="m-44-45 33-37q11-11 31-11h65q21 1 32 16l28 33z" fill="#142c46" stroke="#86d9ee" stroke-width="4"/>
+ <path d="m-173 33 75-19m199 0 72 22" stroke="#ffb894" stroke-width="10" stroke-linecap="round"/>
+ <path d="M-158 63h52m211 0h52" stroke="#eaf4ff" stroke-width="8" stroke-linecap="round"/>
+ <g fill="#111827" stroke="#8190a4" stroke-width="5"><circle cx="-112" cy="91" r="35"/><circle cx="123" cy="91" r="35"/></g>
+ <g fill="#c5d2df"><circle cx="-112" cy="91" r="13"/><circle cx="123" cy="91" r="13"/></g>
+</g>
+<g fill="#eaf5ff" font-family="Arial,sans-serif" font-weight="900"><text x="44" y="66" font-size="22" letter-spacing="5">ESEKGAMES · ONLINE</text><text x="44" y="119" font-size="43" letter-spacing="2">ARABA SÜRÜŞ 3D</text></g>
+<rect x="44" y="137" width="260" height="3" rx="2" fill="#ff776c"/>
+</svg>

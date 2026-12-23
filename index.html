@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>if (/(^|\.)(github\.io|pages\.dev|netlify\.app|vercel\.app)$/.test(location.hostname)) document.documentElement.classList.add("bakim");</script>
+    <title>EsekGames (EşekGames) | Ücretsiz Tarayıcı Oyunları</title>
+    <meta name="description" content="EsekGames (EşekGames, EsekGame, EşekGame): EşekSimulator, EşekCraft, Esek Arena FPS, EsekMario ve daha fazlasını PC veya mobilde ücretsiz oyna.">
+    <meta name="google-site-verification" content="4iGr1i-L22G381FoFEj28wATn0AqL8NL0JRqxAvstok">
+    <meta name="keywords" content="esekgame, eşekgame, esekgames, eşekgames, esek game, eşek game, tarayıcı oyunları">
+    <meta name="googlebot" content="index, follow">
+    <link rel="canonical" href="https://esekgame.onrender.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="EsekGames (EşekGames) | Ücretsiz Tarayıcı Oyunları">
+    <meta property="og:description" content="EsekGames, EşekGames, EsekGame veya EşekGame diye arayanlar için EşekSimulator, EşekCraft, Esek Arena FPS, EsekMario ve daha fazlası. Ücretsiz oyna.">
+    <meta property="og:url" content="https://esekgame.onrender.com/">
+    <meta property="og:site_name" content="EsekGames">
+    <meta property="og:image" content="https://esekgame.onrender.com/esek.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EsekGames (EşekGames) | Ücretsiz Tarayıcı Oyunları">
+    <meta name="twitter:description" content="EsekGames, EşekGames, EsekGame veya EşekGame diye arayanlar için EşekSimulator, EşekCraft, Esek Arena FPS, EsekMario ve daha fazlası. Ücretsiz oyna.">
+    <meta name="twitter:image" content="https://esekgame.onrender.com/esek.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "EsekGames",
+      "alternateName": ["EşekGames", "EsekGame", "EşekGame", "Eşek Game", "Esek Game"],
+      "url": "https://esekgame.onrender.com/",
+      "inLanguage": "tr",
+      "description": "EşekSimulator, EşekCraft, Esek Arena FPS, EsekMario ve daha fazla Türkçe ücretsiz tarayıcı oyunu."
+    }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            scroll-behavior: smooth;
+            scroll-padding-top: 88px;
+            scrollbar-gutter: stable;
+            overflow-x: clip;
+            overflow-y: scroll;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+
+            background:
+                radial-gradient(circle at 10% 15%, rgba(255, 193, 7, 0.18), transparent 28%),
+                radial-gradient(circle at 90% 20%, rgba(0, 210, 255, 0.15), transparent 30%),
+                radial-gradient(circle at 50% 90%, rgba(128, 64, 255, 0.12), transparent 35%),
+                linear-gradient(135deg, #080b12, #111827, #090d15);
+
+            overflow-x: clip;
+            overflow-y: visible;
+            overscroll-behavior-y: auto;
+            touch-action: pan-y;
+        }
+
+
+        /* ===== HEADER BAŞLANGIÇ ===== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 28px;
+
+            background: rgba(7, 10, 17, 0.82);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.10);
+
+            backdrop-filter: blur(18px);
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-size: 25px;
+            font-weight: 900;
+
+            color: #ffd43b;
+
+            text-shadow:
+                0 0 18px rgba(255, 212, 59, 0.25);
+        }
+
+
+        .logo-icon {
+            font-size: 30px;
+        }
+
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        nav {
+            display: flex;
+            gap: 5px;
+        }
+
+
+        nav button {
+            border: none;
+            background: transparent;
+
+            color: #b9c1cb;
+
+            padding: 9px 13px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        nav button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+
+        /* ===== HESAP BUTONU ===== */
+        .account-button { border:1px solid rgba(255,255,255,.13); border-radius:10px; background:linear-gradient(135deg,#273449,#182131); color:#fff; padding:9px 14px; font-size:14px; font-weight:800; cursor:pointer; transition:.2s; }
+        .account-button:hover { border-color:rgba(0,210,255,.45); transform:translateY(-1px); }
+        .account-modal { position:fixed; inset:0; z-index:500; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); }
+        .account-box { width:min(430px,94vw); padding:26px; border-radius:18px; background:linear-gradient(145deg,#151d28,#0c1118); border:1px solid rgba(255,255,255,.13); box-shadow:0 24px 70px rgba(0,0,0,.6); }
+        .account-box h2 { margin:0 0 8px; color:#ffd43b; font-size:26px; }
+        .account-box p { color:#9aa7b5; line-height:1.5; margin:0 0 18px; }
+        .account-box label { display:block; color:#d9e1e8; font-weight:700; font-size:13px; margin:12px 0 6px; }
+        .account-box input { width:100%; padding:12px; border-radius:9px; border:1px solid #394656; background:#0b1118; color:#fff; outline:none; font-size:15px; }
+        .account-box input:focus { border-color:#00cfff; box-shadow:0 0 0 2px #00cfff22; }
+        .account-tabs { display:flex; gap:8px; margin-bottom:14px; }
+        .account-tab { flex:1; padding:10px; border:0; border-radius:8px; background:#202b39; color:#b9c5d0; font-weight:800; cursor:pointer; }
+        .account-tab.active { background:#ffd43b; color:#171717; }
+        .account-warning { margin-top:14px; padding:11px 12px; border-radius:9px; background:rgba(244,67,54,.12); border:1px solid rgba(244,67,54,.5); color:#ff7474; font-size:13px; line-height:1.45; font-weight:700; }
+        .account-warning-info { margin-top:9px; padding:11px 12px; border-radius:9px; background:rgba(255,193,7,.10); border:1px solid rgba(255,193,7,.45); color:#ffd875; font-size:13px; line-height:1.45; font-weight:700; }
+        .account-error { min-height:20px; margin-top:10px; color:#ff7777; font-size:13px; }
+        .account-actions { display:flex; gap:9px; margin-top:12px; }
+        .account-actions button { flex:1; padding:12px; border:0; border-radius:9px; font-weight:900; cursor:pointer; }
+        #accountSubmit { background:#35b979; color:#fff; } #accountClose { background:#293442; color:#dbe4ec; }
+        @media(max-width:650px){ .account-button{padding:8px 10px;font-size:12px;} }
+        .account-wrap { position:relative; display:flex; align-items:center; }
+        .account-arrow { margin-left:7px; font-size:11px; opacity:.8; }
+        .profile-menu { position:absolute; top:calc(100% + 8px); right:0; width:220px; display:none; padding:8px; border-radius:12px; background:rgba(12,17,24,.98); border:1px solid rgba(255,255,255,.12); box-shadow:0 18px 45px rgba(0,0,0,.45); z-index:600; }
+        .profile-menu.open { display:block; }
+        .profile-menu button { width:100%; border:0; background:transparent; color:#e7edf3; text-align:left; padding:11px 12px; border-radius:8px; cursor:pointer; font-weight:700; }
+        .profile-menu button:hover { background:rgba(255,255,255,.08); }
+        .profile-menu .logout { color:#ff7777; }
+        .profile-menu .profile-game-link { display:block; width:100%; margin-bottom:4px; padding:11px 12px; border-radius:8px; color:#ffd43b; text-decoration:none; font-weight:800; }
+        .profile-menu .profile-game-link:hover { background:rgba(255,255,255,.08); }
+        .update-banner { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:1000; display:none; align-items:center; gap:12px; padding:12px 15px; border-radius:12px; background:rgba(12,17,24,.97); border:1px solid rgba(0,210,255,.35); box-shadow:0 14px 40px rgba(0,0,0,.45); color:#fff; font-size:14px; }
+        .update-banner button { border:0; border-radius:8px; padding:8px 12px; background:#20a8e8; color:#fff; font-weight:800; cursor:pointer; }
+        /* ===== HESAP BUTONU BİTİŞ ===== */
+
+
+        /* ===== HEADER BİTİŞ ===== */
+
+
+        /* ===== HERO BAŞLANGIÇ ===== */
+
+        .hero {
+            position: relative;
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 90px 25px 80px;
+
+            text-align: center;
+        }
+
+
+        .hero-glow {
+            position: absolute;
+
+            width: 320px;
+            height: 320px;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 212, 59, 0.14),
+                    transparent 68%
+                );
+
+            filter: blur(20px);
+
+            pointer-events: none;
+        }
+
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+
+        .hero-icon {
+            font-size: 75px;
+
+            animation:
+                donkeyFloat 3s ease-in-out infinite;
+
+            filter:
+                drop-shadow(
+                    0 8px 20px rgba(255, 212, 59, 0.18)
+                );
+        }
+
+
+        @keyframes donkeyFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-9px) rotate(-2deg);
+            }
+        }
+
+
+        .hero h1 {
+            margin: 10px 0 0;
+
+            font-size:
+                clamp(50px, 9vw, 90px);
+
+            font-weight: 950;
+
+            letter-spacing: -4px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ffd43b,
+                    #fff1a8,
+                    #00d9ff,
+                    #ffd43b
+                );
+
+            background-size: 300% auto;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+
+            animation:
+                titleGradient 6s linear infinite;
+        }
+
+
+        @keyframes titleGradient {
+            to {
+                background-position: 300% center;
+            }
+        }
+
+
+        .hero p {
+            max-width: 900px;
+
+            margin:
+                20px auto 30px;
+
+            color: #aeb9c5;
+
+            font-size: 17px;
+
+            line-height: 1.7;
+        }
+
+
+        .hero-button {
+            display: inline-block;
+
+            padding: 14px 28px;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffd43b,
+                    #ffb703
+                );
+
+            color: #171717;
+
+            font-weight: 900;
+
+            text-decoration: none;
+
+            box-shadow:
+                0 8px 30px rgba(255, 183, 3, 0.18);
+
+            transition: 0.2s;
+        }
+
+
+        .hero-button:hover {
+            transform: translateY(-3px) scale(1.02);
+
+            box-shadow:
+                0 13px 38px rgba(255, 183, 3, 0.28);
+        }
+
+        /* ===== HERO BİTİŞ ===== */
+
+
+        /* ===== OYUNLAR BAŞLANGIÇ ===== */
+
+        .games-section {
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding:
+                10px 25px 100px;
+        }
+
+
+        .section-title {
+            margin-bottom: 25px;
+        }
+
+
+        .section-title h2 {
+            margin: 0;
+
+            font-size: 34px;
+        }
+
+
+        .section-title p {
+            margin-top: 8px;
+
+            color: #84909d;
+        }
+
+
+        .games-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 24px;
+        }
+
+
+        .game-card {
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(29, 40, 54, 0.96),
+                    rgba(13, 19, 28, 0.96)
+                );
+
+            border:
+                1px solid rgba(255, 255, 255, 0.09);
+
+            border-radius: 17px;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.35);
+
+            transition:
+                transform 0.25s,
+                border-color 0.25s,
+                box-shadow 0.25s;
+        }
+
+
+        .game-card:hover {
+            transform: translateY(-8px);
+
+            border-color:
+                rgba(255, 212, 59, 0.48);
+
+            box-shadow:
+                0 23px 50px rgba(0, 0, 0, 0.48);
+        }
+
+
+        .game-image {
+            position: relative;
+
+            height: 200px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 82px;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 50% 50%,
+                    rgba(255, 212, 59, 0.20),
+                    transparent 55%
+                ),
+                linear-gradient(
+                    135deg,
+                    #1d4735,
+                    #101e19
+                );
+        }
+
+        .game-image picture {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+
+        /* ===== OYUN RESMİ (YENİ) ===== */
+
+        .game-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+        /* ===== OYUN RESMİ BİTİŞ ===== */
+
+
+        .game-image::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    transparent 25%,
+                    rgba(255,255,255,0.07),
+                    transparent 70%
+                );
+
+            transform:
+                translateX(-100%);
+
+            transition:
+                transform 0.7s;
+
+            pointer-events: none;
+        }
+
+
+        .game-card:hover .game-image::after {
+            transform:
+                translateX(100%);
+        }
+
+
+        .game-content {
+            padding: 22px;
+        }
+
+
+        .platform-support {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 18px;
+        }
+
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            border: 1px solid rgba(115, 190, 255, 0.42);
+            border-radius: 999px;
+            background: rgba(40, 105, 160, 0.18);
+            color: #d6edff;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .platform-badge svg {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+
+        .game-content h3 {
+            margin:
+                0 0 9px;
+
+            font-size: 23px;
+        }
+
+        .game-title-with-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .demo-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            border: 1px solid rgba(255, 212, 59, 0.38);
+            border-radius: 999px;
+            background: rgba(255, 212, 59, 0.13);
+            color: #ffd43b;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+
+        .game-content p {
+            min-height: 45px;
+
+            margin:
+                0 0 19px;
+
+            color: #919eaa;
+
+            font-size: 14px;
+
+            line-height: 1.55;
+        }
+
+
+        .play-button {
+            display: block;
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #35b979,
+                    #25a965
+                );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 900;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .play-button:hover {
+            background:
+                linear-gradient(
+                    135deg,
+                    #47d28c,
+                    #2fba70
+                );
+
+            transform: translateY(-1px);
+        }
+
+
+        .game-image.kelime-game-cover {
+            isolation: isolate;
+            background: #08152b;
+        }
+
+        .game-image.kelime-game-cover::before {
+            content: "";
+            position: absolute;
+            inset: -14px;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(69, 113, 190, 0.48), transparent 72%);
+            filter: blur(18px) brightness(0.72);
+            transform: scale(1.06);
+        }
+
+        .game-image.kelime-game-cover img {
+            position: relative;
+            z-index: 1;
+            object-fit: contain;
+        }
+
+        .game-image.kelime-game-cover::after {
+            z-index: 2;
+        }
+
+        /* ===== OYUNLAR BİTİŞ ===== */
+
+
+        /* ===== BAKIMDA BAŞLANGIÇ ===== */
+
+        .bakim-badge {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            margin: 0 0 8px;
+            padding: 4px 10px;
+            border: 1px solid rgba(239, 68, 68, 0.55);
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        html.bakim .game-card[data-online] .bakim-badge {
+            display: inline-flex;
+        }
+
+        .bakim-button {
+            display: none;
+            background: linear-gradient(135deg, #3a2328, #2b1c20);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #f0a3a3;
+            cursor: not-allowed;
+        }
+
+        html.bakim .game-card[data-online] a.play-button {
+            display: none;
+        }
+
+        html.bakim .game-card[data-online] .bakim-button {
+            display: block;
+        }
+
+        html.bakim .presence-line {
+            display: none;
+        }
+
+        /* GrabPack dosyasi 100 MB sinirini astigi icin GitHub Pages'te yok. */
+        html.bakim .game-card[data-pages-gizli] {
+            display: none;
+        }
+
+        /* ===== BAKIMDA BİTİŞ ===== */
+
+
+        /* ===== YAKINDA BAŞLANGIÇ ===== */
+
+        .coming-soon {
+            opacity: 0.82;
+        }
+
+
+        .coming-soon .game-image {
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(0, 210, 255, 0.08),
+                    transparent 60%
+                ),
+                #151d27;
+
+            color: #788594;
+
+            font-size: 55px;
+        }
+
+
+        .coming-soon .play-button {
+            background:
+                linear-gradient(
+                    135deg,
+                    #293442,
+                    #222b36
+                );
+
+            color: #8d99a5;
+
+            cursor: default;
+        }
+
+
+        .coming-soon:hover {
+            border-color:
+                rgba(0, 210, 255, 0.25);
+        }
+
+        /* ===== YAKINDA BİTİŞ ===== */
+
+
+        /* ===== FOOTER BAŞLANGIÇ ===== */
+
+        footer {
+            padding:
+                35px 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.07);
+
+            background:
+                rgba(4, 7, 12, 0.75);
+
+            text-align: center;
+
+            color: #697582;
+
+            font-size: 13px;
+        }
+
+
+        footer strong {
+            color: #ffd43b;
+        }
+
+        /* ===== FOOTER BİTİŞ ===== */
+
+
+        /* ===== MOBİL BAŞLANGIÇ ===== */
+
+        @media (max-width: 650px) {
+
+            header {
+                height: 65px;
+
+                padding:
+                    0 15px;
+            }
+
+
+            .logo {
+                font-size: 21px;
+            }
+
+
+            .logo-icon {
+                font-size: 24px;
+            }
+
+
+            nav button {
+                display: none;
+            }
+
+
+
+
+            .hero {
+                padding:
+                    70px 20px 65px;
+            }
+
+
+            .hero-icon {
+                font-size: 58px;
+            }
+
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+
+            .hero p {
+                font-size: 15px;
+            }
+
+
+            .games-section {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+
+            .game-image {
+                height: 170px;
+            }
+        }
+
+        /* ===== MOBİL BİTİŞ ===== */
+
+    </style>
+    <script src="/context-menu.js?v=7"></script>
+</head>
+
+
+<body>
+
+
+    <!-- ===== HEADER BAŞLANGIÇ ===== -->
+
+    <header>
+
+        <div class="logo">
+
+            <span class="logo-icon">
+                🫏
+            </span>
+
+            EsekGames
+
+        </div>
+
+
+        <div class="header-right">
+
+            <nav>
+
+                <button onclick="goToGames()">
+                    Oyunlar
+                </button>
+
+                <button onclick="goToAbout()">
+                    Hakkında
+                </button>
+
+            </nav>
+
+
+            <div class="account-wrap">
+                <button id="accountButton" class="account-button" type="button">Hesap oluştur / Giriş yap</button>
+                <div id="profileMenu" class="profile-menu">
+                    <a class="profile-game-link" href="/games/esekmario/">🎮 EsekMario'yu oyna</a>
+                    <button id="changeNameBtn">✏️ Ad değiştir</button>
+                    <button id="changePasswordBtn">🔑 Şifre değiştir</button>
+                    <button id="logoutBtn" class="logout">↪ Hesaptan çık</button>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ===== HEADER BİTİŞ ===== -->
+
+
+    <main id="main-content">
+
+    <!-- ===== HERO BAŞLANGIÇ ===== -->
+
+    <section class="hero">
+
+        <div class="hero-glow"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-icon">
+                🫏
+            </div>
+
+
+            <h1>
+                EsekGames
+            </h1>
+
+
+            <p>
+                Oyunları keşfet, seç ve direkt tarayıcıdan oyna. Yeni oyunlar zamanla burada olacak.
+            </p>
+
+
+            <div class="presence-line" data-presence="total" style="margin:0 0 16px"></div>
+
+
+            <a
+                href="#games"
+                class="hero-button"
+            >
+                Oyunları Keşfet
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ===== HERO BİTİŞ ===== -->
+
+
+    <!-- ===== OYUNLAR BAŞLANGIÇ ===== -->
+
+    <section
+        class="games-section"
+        id="games"
+    >
+
+        <div class="section-title">
+
+            <h2>
+                Oyunlar
+            </h2>
+
+            <p>
+                EsekGames üzerinde bulunan oyunlar
+            </p>
+
+        </div>
+
+
+        <div class="games-grid">
+
+
+            <!-- ===== ESEK SIMULATOR BAŞLANGIÇ ===== -->
+
+            <div class="game-card" data-online>
+
+                <div class="game-image">
+                    <picture>
+                        <source srcset="/esek-384.webp 384w, /esek-640.webp 640w, /esek-768.webp 768w, /esek.webp 1024w" sizes="(max-width: 768px) calc(100vw - 32px), 349px" type="image/webp">
+                        <img src="esek.jpg" alt="EsekSimulator Demo" width="1024" height="1024" fetchpriority="high" decoding="async">
+                    </picture>
+                </div>
+
+
+                <div class="game-content">
+
+                    <h3 class="game-title-with-badge">
+                        EsekSimulator <span class="demo-badge">Demo</span>
+                    </h3>
+
+                    <span class="bakim-badge">🚧 Bakımda</span>
+
+
+                    <p>
+                        Şehirde bir eşek olarak dolaş, dükkânları ve sokakları keşfet.
+                        Çok oyunculu şehir simülasyonu demosu.
+                    </p>
+
+
+                    <div class="platform-support" aria-label="PC ve mobil cihazlarda oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>
+                            PC
+                        </span>
+                        <span class="platform-badge" title="Telefon ve tablet">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>
+                                                        Mobil
+                        </span>
+                        <span class="platform-badge" title="Gerçek zamanlı çok oyunculu">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3.6 3 14.4 0 18-3-3.6-3-14.4 0-18z"></path></svg>
+                            Online
+                        </span>
+                    </div>
+
+                    <div class="presence-line" data-presence="card" data-game-id="eseksimulator"></div>
+
+                    <a
+                        class="play-button"
+                        href="/games/eseksimulator/"
+                        aria-label="EsekSimulator Demo oyununu başlat"
+                    >
+                        DEMOYU OYNA
+                    </a>
+
+                    <span class="play-button bakim-button" aria-disabled="true">BAKIMDA</span>
+
+                </div>
+
+            </div>
+
+            <!-- ===== ESEK SIMULATOR BİTİŞ ===== -->
+
+
+            <!-- ===== ESEKCRAFT DEMO BAŞLANGIÇ ===== -->
+
+            <div class="game-card">
+
+                <div class="game-image">
+                    <picture>
+                        <source srcset="/esekcraft-cover-640.webp 640w, /esekcraft-cover.webp 1024w" sizes="(max-width: 768px) calc(100vw - 32px), 349px" type="image/webp">
+                        <img src="/esekcraft-cover.jpg" alt="EsekCraft Demo kapak görseli" width="1024" height="1024" fetchpriority="high" decoding="async">
+                    </picture>
+                </div>
+
+                <div class="game-content">
+
+                    <h3 class="game-title-with-badge">
+                        EsekCraft <span class="demo-badge">Demo</span>
+                    </h3>
+
+                    <p>
+                        Blokları kaz, kaynak topla ve kendi dünyanı kur.
+                        Tek başına oynanır; çevrimiçi sunucular sunucu açılınca gelir.
+                    </p>
+
+                    <div class="platform-support" aria-label="PC ve mobil cihazlarda oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>
+                            PC
+                        </span>
+                        <span class="platform-badge" title="Telefon ve tablet">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>
+                            Mobil
+                        </span>
+                        <span class="platform-badge" title="Gerçek zamanlı çok oyunculu">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3.6 3 14.4 0 18-3-3.6-3-14.4 0-18z"></path></svg>
+                            Online
+                        </span>
+                    </div>
+
+                    <div class="presence-line" data-presence="card" data-game-id="esekcraft"></div>
+
+                    <a
+                        class="play-button"
+                        href="/games/esekcraft/"
+                        aria-label="EsekCraft Demo oyununu başlat"
+                    >
+                        DEMOYU OYNA
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- ===== ESEKCRAFT DEMO BİTİŞ ===== -->
+
+
+            <!-- ===== KELİME USTASI BAŞLANGIÇ ===== -->
+
+            <div class="game-card">
+                <div class="game-image kelime-game-cover">
+                    <img src="/games/kelimeustasi/assets/kelime-ustasi-icon.svg?v=5" alt="Kelime Ustası simgesi" width="1024" height="1024" fetchpriority="high" decoding="async">
+                </div>
+
+                <div class="game-content">
+
+                    <h3>Kelime Ustası</h3>
+
+                    <p>Gizli kelimeyi bul, harflerin ipuçlarını takip et ve sekiz bölümde ustalığını göster.</p>
+
+                    <div class="platform-support" aria-label="Bilgisayar ve mobil cihazlarda oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>
+                            PC
+                        </span>
+                        <span class="platform-badge" title="Telefon ve tablet">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>
+                            Mobil
+                        </span>
+                    </div>
+
+                    <div class="presence-line" data-presence="card" data-game-id="kelimeustasi"></div>
+
+                    <a class="play-button" href="/games/kelimeustasi/" aria-label="Kelime Ustası oyununu başlat">
+                        OYNA
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- ===== KELİME USTASI BİTİŞ ===== -->
+
+            <!-- ===== YAPBOZ OYUNU BAŞLANGIÇ ===== -->
+
+            <div class="game-card">
+                <div class="game-image">
+                    <img src="/games/yapboz/assets/yapboz-cover.svg" alt="Yapboz Oyunu kapak görseli" loading="lazy">
+                </div>
+                <div class="game-content">
+                    <h3>Yapboz Oyunu</h3>
+                    <p>Sakin manzaraları parçalardan birleştir, hamlelerini kullan ve yeni seviyeleri aç.</p>
+                    <div class="platform-support" aria-label="Bilgisayar ve mobil cihazlarda oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>
+                            PC
+                        </span>
+                        <span class="platform-badge" title="Telefon ve tablet">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>
+                            Mobil
+                        </span>
+                    </div>
+                    <div class="presence-line" data-presence="card" data-game-id="yapboz"></div>
+
+                    <a class="play-button" href="/games/yapboz/" aria-label="Yapboz Oyunu'nu başlat">OYNA</a>
+                </div>
+            </div>
+
+            <!-- ===== YAPBOZ OYUNU BİTİŞ ===== -->
+
+
+
+            <!-- ===== ESEKFUT BAŞLANGIÇ ===== -->
+
+            <div class="game-card">
+                <div class="game-image">
+                    <img src="/games/futbol/assets/futbol-cover.svg" alt="EsekFut kapak görseli" loading="lazy">
+                </div>
+                <div class="game-content">
+                    <h3>EsekFut</h3>
+                    <p>2D arcade futbol. Yapay zekaya karşı oyna veya aynı bilgisayarda arkadaşınla mücadele et.</p>
+                    <div class="platform-support" aria-label="Bilgisayarda oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>
+                            PC
+                        </span>
+                    </div>
+                    <div class="presence-line" data-presence="card" data-game-id="futbol"></div>
+                    <a class="play-button" href="/games/futbol/" aria-label="EsekFut oyununu başlat">
+                        OYNA
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== ESEKFUT BİTİŞ ===== -->
+
+            <!-- ===== ESEK ARENA FPS BAŞLANGIÇ ===== -->
+
+            <div class="game-card">
+
+                <div class="game-image">
+                    <img src="/games/esekfps/assets/esekfps-cover.svg" alt="Esek Arena FPS kapak görseli" loading="lazy">
+                </div>
+
+                <div class="game-content">
+
+                    <h3>Esek Arena FPS</h3>
+
+                    <p>Arenada eşek komando: M4A4, tabanca ve bıçak. Tek başına eşek botlara karşı oyna; çevrimiçi lobiler sunucu açılınca gelir.</p>
+
+                    <div class="platform-support" aria-label="Bilgisayar, mobil ve online oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>
+                            PC
+                        </span>
+                        <span class="platform-badge" title="Telefon ve tablet">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>
+                            Mobil
+                        </span>
+                        <span class="platform-badge" title="Gerçek zamanlı çok oyunculu">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3.6 3 14.4 0 18-3-3.6-3-14.4 0-18z"></path></svg>
+                            Online
+                        </span>
+                    </div>
+
+                    <div class="presence-line" data-presence="card" data-game-id="esekfps"></div>
+
+                    <a class="play-button" href="/games/esekfps/" aria-label="Esek Arena FPS oyununu başlat">
+                        OYNA
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- ===== ESEK ARENA FPS BİTİŞ ===== -->
+
+            <!-- ===== ESEKMARIO BAŞLANGIÇ ===== -->
+            <div class="game-card">
+                <div class="game-image">
+                    <img src="/games/esekmario/esekmario-cover.png" alt="EsekMario oyun kapağı" loading="lazy">
+                </div>
+                <div class="game-content">
+                    <h3>EsekMario</h3>
+                    <p>İnatçı Eşek ile 10 bölümde zıpla, samanları topla ve Kral Kurt'u yen.</p>
+                    <div class="platform-support" aria-label="Bilgisayarda oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>PC</span>
+                    </div>
+                    <div class="presence-line" data-presence="card" data-game-id="esekmario"></div>
+                    <a class="play-button" href="/games/esekmario/" aria-label="EsekMario oyununu başlat">OYNA</a>
+                </div>
+            </div>
+            <!-- ===== ESEKMARIO BİTİŞ ===== -->
+
+            <!-- ===== ARABA SÜRÜŞ 3D BAŞLANGIÇ ===== -->
+            <div class="game-card">
+                <div class="game-image">
+                    <img src="/games/arabaoyunu/car-cover.svg" alt="Araba Sürüş 3D şehir ve spor araba" loading="lazy">
+                </div>
+                <div class="game-content">
+                    <h3>Araba Sürüş 3D</h3>
+                    <p>Açık şehirde sür ve drift yap. Tek başına oynanır; çevrimiçi dünya sunucu açılınca gelir.</p>
+                    <div class="platform-support" aria-label="Bilgisayarda ve mobilde çevrimiçi oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>PC</span>
+                        <span class="platform-badge" title="Telefon ve tablet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>Mobil</span>
+                        <span class="platform-badge" title="Gerçek zamanlı çok oyunculu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3.6 3 14.4 0 18-3-3.6-3-14.4 0-18z"></path></svg>Online</span>
+                    </div>
+                    <div class="presence-line" data-presence="card" data-game-id="arabaoyunu"></div>
+                    <a class="play-button" href="/games/arabaoyunu/" aria-label="Araba Sürüş 3D oyununu hemen başlat">OYNA</a>
+                </div>
+            </div>
+            <!-- ===== ARABA SÜRÜŞ 3D BİTİŞ ===== -->
+
+            <!-- ===== GRABPACK BAŞLANGIÇ ===== -->
+            <div class="game-card" data-pages-gizli>
+                <div class="game-image">
+                    <img src="/games/grabpack/grabpack-cover.png" alt="GrabPack kapak görseli" loading="lazy">
+                </div>
+                <div class="game-content">
+                    <h3>GrabPack</h3>
+                    <p>GrabPack Web denemesi. Test Haritası ve Huggy Map sahneleri tarayıcıda oynanabilir.</p>
+                    <div class="platform-support" aria-label="Bilgisayarda oynanabilir">
+                        <span class="platform-badge" title="Bilgisayar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>PC</span>
+                    </div>
+                    <a class="play-button" href="/games/grabpack/" aria-label="GrabPack oyununu başlat">OYNA</a>
+                </div>
+            </div>
+            <!-- ===== GRABPACK BİTİŞ ===== -->
+
+            <!-- ===== YAKINDA BAŞLANGIÇ ===== -->
+
+            <div class="game-card coming-soon">
+                <div class="game-image" aria-hidden="true">🎮</div>
+                <div class="game-content">
+                    <h3>Yakında Gelecek...</h3>
+                    <p>Yeni oyunlar hazırlanıyor. Çok yakında burada olacak.</p>
+                    <button class="play-button" type="button" disabled>Yakında Gelecek...</button>
+                </div>
+            </div>
+
+            <!-- ===== YAKINDA BİTİŞ ===== -->
+
+
+        </div>
+
+    </section>
+
+    <!-- ===== OYUNLAR BİTİŞ ===== -->
+
+    </main>
+
+
+    <div id="accountModal" class="account-modal" aria-hidden="true">
+        <div class="account-box" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+            <h2 id="accountTitle">Hesaba Giriş Yap</h2>
+            <p id="accountDescription">Hesabın varsa giriş yap. Yoksa kullanıcı adını ve şifreni oluştur.</p>
+            <div id="accountTabs" class="account-tabs">
+                <button id="loginTab" class="account-tab active" type="button">Hesaba Giriş Yap</button>
+                <button id="registerTab" class="account-tab" type="button">Hesap Oluştur</button>
+            </div>
+            <form id="accountForm">
+                <label for="accountUsername">Kullanıcı adı</label>
+                <input id="accountUsername" maxlength="20" autocomplete="username" required>
+                <label id="currentPasswordLabel" for="accountPassword">Şifre</label>
+                <input id="accountPassword" type="password" maxlength="128" autocomplete="current-password" required>
+                <div id="confirmPasswordWrap" style="display:none">
+                    <label for="accountPassword2">Şifre tekrar</label>
+                    <input id="accountPassword2" type="password" maxlength="128" autocomplete="new-password">
+                </div>
+                <div id="newPasswordWrap" style="display:none">
+                    <label for="newPassword">Yeni şifre</label>
+                    <input id="newPassword" type="password" maxlength="128" autocomplete="new-password">
+                    <label for="newPassword2">Yeni şifre tekrar</label>
+                    <input id="newPassword2" type="password" maxlength="128" autocomplete="new-password">
+                </div>
+                <div class="account-warning">⚠️ Uyarı: Hesabınızın şifresini unutursanız hesabınız gidebilir.</div>
+                <div id="accountPersistenceWarning" class="account-warning-info" role="note" style="display:none">Bilgilendirme: Site güncellendiğinde veya sunucu verileri yenilendiğinde hesaplar ve oyun kayıtları sıfırlanabilir. Bu nedenle önemli bilgilerini ve kayıtlarını yedekle.</div>
+                <div id="accountError" class="account-error" role="alert"></div>
+                <div class="account-actions">
+                    <button id="accountSubmit" type="submit">Giriş Yap</button>
+                    <button id="accountClose" type="button">Kapat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER BAŞLANGIÇ ===== -->
+
+    <footer id="about">
+
+        <strong>
+            EsekGames
+        </strong>
+
+        <br>
+        <br>
+
+        Kendi oyunlarım, tek bir platformda.
+
+    </footer>
+
+    <!-- ===== FOOTER BİTİŞ ===== -->
+
+
+    <!-- EKLENEN TEK PARÇA: hub'ın JS'i bu öğeleri bekliyordu, HTML'de yoktu -->
+    <div id="updateBanner" class="update-banner">
+        <span>Yeni bir sürüm var. Sayfayı yenileyerek güncelleyebilirsin.</span>
+        <button id="updateNowBtn" type="button">Şimdi güncelle</button>
+    </div>
+
+    <script>
+
+        // ===== NAVİGASYON BAŞLANGIÇ =====
+
+        function goToGames() {
+
+            document
+                .getElementById("games")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        function goToAbout() {
+
+            document
+                .getElementById("about")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+        // ===== NAVİGASYON BİTİŞ =====
+
+
+        // ===== HESAP SİSTEMİ =====
+        const accountButton=document.getElementById('accountButton');
+        const profileMenu=document.getElementById('profileMenu');
+        const changeNameBtn=document.getElementById('changeNameBtn');
+        const changePasswordBtn=document.getElementById('changePasswordBtn');
+        const logoutBtn=document.getElementById('logoutBtn');
+        const accountModal=document.getElementById('accountModal');
+        const accountForm=document.getElementById('accountForm');
+        const loginTab=document.getElementById('loginTab');
+        const registerTab=document.getElementById('registerTab');
+        const accountTabs=document.getElementById('accountTabs');
+        const accountTitle=document.getElementById('accountTitle');
+        const accountDescription=document.getElementById('accountDescription');
+        const accountSubmit=document.getElementById('accountSubmit');
+        const accountClose=document.getElementById('accountClose');
+        const accountUsername=document.getElementById('accountUsername');
+        const accountPassword=document.getElementById('accountPassword');
+        const accountPassword2=document.getElementById('accountPassword2');
+        const confirmPasswordWrap=document.getElementById('confirmPasswordWrap');
+        const newPasswordWrap=document.getElementById('newPasswordWrap');
+        const newPassword=document.getElementById('newPassword');
+        const newPassword2=document.getElementById('newPassword2');
+        const currentPasswordLabel=document.getElementById('currentPasswordLabel');
+        const accountError=document.getElementById('accountError');
+        const accountPersistenceWarning=document.getElementById('accountPersistenceWarning');
+        const updateBanner=document.getElementById('updateBanner');
+        const updateNowBtn=document.getElementById('updateNowBtn');
+        let accountMode='login';
+
+        function getStoredAccount(){try{return JSON.parse(localStorage.getItem('esekAuth')||'null')}catch(e){return null}}
+        function updateAccountButton(){
+            const a=getStoredAccount();
+            if(a&&a.username){
+                accountButton.innerHTML='👤 '+String(a.username)+' <span class="account-arrow">▼</span>';
+            }else{
+                accountButton.textContent='Hesap oluştur / Giriş yap';
+            }
+        }
+        function setAccountMode(mode){
+            accountMode=mode;
+            const isRegister=mode==='register';
+            const isName=mode==='change-name';
+            const isPassword=mode==='change-password';
+            loginTab.classList.toggle('active',!isRegister);
+            registerTab.classList.toggle('active',isRegister);
+            accountTabs.style.display=(isName||isPassword)?'none':'flex';
+            accountTitle.textContent=isRegister?'Hesap Oluştur':isName?'Ad değiştir':isPassword?'Şifre değiştir':'Hesaba Giriş Yap';
+            accountDescription.textContent=isRegister?'Yeni hesabını oluştur.':isName?'Hesabındaki kullanıcı adını değiştir.':isPassword?'Mevcut şifreni doğrula ve yeni şifreni belirle.':'Hesabın varsa giriş yap.';
+            accountSubmit.textContent=isRegister?'Hesap Oluştur':isName?'Adı değiştir':isPassword?'Şifreyi değiştir':'Giriş Yap';
+            accountUsername.parentElement.style.display=isName?'block':'block';
+            accountUsername.disabled=isPassword;
+            accountUsername.required=!isPassword;
+            if(isName){accountUsername.value=getStoredAccount()?.username||'';}
+            confirmPasswordWrap.style.display=isRegister?'block':'none';
+            accountPersistenceWarning.style.display=isRegister?'block':'none';
+            newPasswordWrap.style.display=isPassword?'block':'none';
+            currentPasswordLabel.textContent=isPassword?'Mevcut şifre':'Şifre';
+            accountPassword.autocomplete=isRegister?'new-password':'current-password';
+            accountError.textContent='';
+        }
+        function openAccountModal(mode='login'){
+            profileMenu.classList.remove('open');
+            setAccountMode(mode); accountModal.style.display='flex'; accountModal.setAttribute('aria-hidden','false');
+            setTimeout(()=>{(mode==='change-password'?accountPassword:accountUsername).focus();},0);
+        }
+        function closeAccountModal(){accountModal.style.display='none';accountModal.setAttribute('aria-hidden','true');accountForm.reset();accountUsername.disabled=false;setAccountMode('login');}
+        accountButton.addEventListener('click',()=>{
+            const a=getStoredAccount();
+            if(a&&a.username) profileMenu.classList.toggle('open');
+            else openAccountModal('login');
+        });
+        document.addEventListener('click',e=>{if(!e.target.closest('.account-wrap'))profileMenu.classList.remove('open');});
+        loginTab.addEventListener('click',()=>setAccountMode('login'));
+        registerTab.addEventListener('click',()=>setAccountMode('register'));
+        accountClose.addEventListener('click',closeAccountModal);
+        accountModal.addEventListener('click',e=>{if(e.target===accountModal)closeAccountModal();});
+        changeNameBtn.addEventListener('click',()=>openAccountModal('change-name'));
+        changePasswordBtn.addEventListener('click',()=>openAccountModal('change-password'));
+        logoutBtn.addEventListener('click',()=>{localStorage.removeItem('esekAuth');profileMenu.classList.remove('open');updateAccountButton();});
+
+        accountForm.addEventListener('submit',async e=>{
+            e.preventDefault(); accountError.textContent='';
+            const username=accountUsername.value.trim();
+            const password=accountPassword.value;
+            if((accountMode==='login'||accountMode==='register'||accountMode==='change-name') && !/^[A-Za-z0-9_çğıöşüÇĞİÖŞÜ-]{3,20}$/.test(username)){
+                accountError.textContent='Kullanıcı adı 3-20 karakter olmalı.'; return;
+            }
+            if(password.length<6){accountError.textContent='Şifre en az 6 karakter olmalı.';return;}
+            if(accountMode==='register'&&password!==accountPassword2.value){accountError.textContent='Şifreler aynı değil.';return;}
+            if(accountMode==='change-password'&&(newPassword.value.length<6||newPassword.value!==newPassword2.value)){accountError.textContent='Yeni şifre en az 6 karakter olmalı ve iki alan aynı olmalı.';return;}
+            const stored=getStoredAccount();
+            accountSubmit.disabled=true;
+            try{
+                let url='/api/auth/'+accountMode;
+                let body={username,password};
+                if(accountMode==='register') body.passwordConfirm=accountPassword2.value;
+                if(accountMode==='change-name') body={token:stored?.token,username};
+                if(accountMode==='change-password') body={token:stored?.token,oldPassword:password,newPassword:newPassword.value,newPasswordConfirm:newPassword2.value};
+                const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+                const d=await r.json().catch(()=>({}));
+                if(!r.ok) throw new Error(d.message||'İşlem başarısız.');
+                if(d.token||d.username){
+                    const old=getStoredAccount()||{};
+                    localStorage.setItem('esekAuth',JSON.stringify({token:d.token||old.token,username:d.username||old.username}));
+                }
+                updateAccountButton(); closeAccountModal();
+            }catch(err){accountError.textContent=err.message||'Sunucuya bağlanılamadı.';}
+            finally{accountSubmit.disabled=false;}
+        });
+        updateAccountButton();
+
+        // Sunucu sürümü değiştiğinde açık sayfayı zorla yenilemez; kullanıcıya bildirim verir.
+        (async function checkForUpdates(){
+            let firstVersion=null;
+            async function check(){
+                try{
+                    const r=await fetch('/api/version?ts='+Date.now(),{cache:'no-store'});
+                    if(!r.ok)return;
+                    const d=await r.json();
+                    if(!firstVersion) firstVersion=d.version;
+                    else if(d.version!==firstVersion) updateBanner.style.display='flex';
+                }catch(e){}
+            }
+            const startChecking = () => {
+                setTimeout(() => {
+                    void check();
+                    setInterval(check,30000);
+                }, 15000);
+            };
+            if(document.readyState==='complete') startChecking();
+            else window.addEventListener('load',startChecking,{once:true});
+        })();
+        updateNowBtn.addEventListener('click',()=>location.reload());
+        // ===== HESAP SİSTEMİ BİTİŞ =====
+    </script>
+
+    <script>
+        (() => {
+            const grid = document.querySelector('.games-grid');
+            if (!grid) return;
+            const existing = new Set(
+                [...grid.querySelectorAll('.game-card a.play-button')].map((a) => {
+                    try { return new URL(a.href, location.origin).pathname.replace(/\/+$/, ''); }
+                    catch (_) { return ''; }
+                })
+            );
+            const makeBadge = (text) => {
+                const span = document.createElement('span');
+                span.className = 'platform-badge';
+                span.textContent = text;
+                return span;
+            };
+            const addGame = (game) => {
+                const path = String(game.path || `/games/${game.id}/`).replace(/\/+$/, '') + '/';
+                if (existing.has(path.replace(/\/$/, ''))) return;
+                existing.add(path.replace(/\/$/, ''));
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                const image = document.createElement('div');
+                image.className = 'game-image';
+                if (game.cover) {
+                    const img = document.createElement('img');
+                    img.src = game.cover;
+                    img.alt = `${game.title} kapak görseli`;
+                    img.loading = 'lazy';
+                    image.appendChild(img);
+                } else {
+                    image.setAttribute('aria-hidden', 'true');
+                    image.textContent = game.icon || '🎮';
+                }
+                const content = document.createElement('div');
+                content.className = 'game-content';
+                const h3 = document.createElement('h3');
+                h3.textContent = game.title;
+                content.appendChild(h3);
+                if (game.description) {
+                    const p = document.createElement('p');
+                    p.textContent = game.description;
+                    content.appendChild(p);
+                }
+                const platforms = document.createElement('div');
+                platforms.className = 'platform-support';
+                platforms.setAttribute('aria-label', 'Bilgisayarda ve mobilde oynanabilir');
+                platforms.appendChild(makeBadge('PC'));
+                platforms.appendChild(makeBadge('Mobil'));
+                content.appendChild(platforms);
+                const presence = document.createElement('div');
+                presence.className = 'presence-line';
+                presence.dataset.presence = 'card';
+                presence.dataset.gameId = game.id;
+                content.appendChild(presence);
+                const link = document.createElement('a');
+                link.className = 'play-button';
+                link.href = path;
+                link.setAttribute('aria-label', `${game.title} oyununu başlat`);
+                link.textContent = 'OYNA';
+                content.appendChild(link);
+                card.appendChild(image);
+                card.appendChild(content);
+                const comingSoon = grid.querySelector('.game-card.coming-soon');
+                grid.insertBefore(card, comingSoon || null);
+            };
+            const loadGames = async () => {
+                try {
+                    const r = await fetch('/api/games', { cache: 'no-store' });
+                    if (!r.ok) return;
+                    const d = await r.json();
+                    if (!d || !Array.isArray(d.games)) return;
+                    d.games.forEach(addGame);
+                } catch (_) {}
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadGames, { once: true });
+            else void loadGames();
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const loadPresence = () => setTimeout(() => {
+                if (/(^|\.)(github\.io|pages\.dev|netlify\.app|vercel\.app)$/.test(location.hostname)) return;
+                const script = document.createElement('script');
+                script.src = '/presence.js';
+                script.async = true;
+                document.body.appendChild(script);
+            }, 750);
+            if(document.readyState==='complete') loadPresence();
+            else window.addEventListener('load',loadPresence,{once:true});
+        })();
+    </script>
+
+</body>
+</html>

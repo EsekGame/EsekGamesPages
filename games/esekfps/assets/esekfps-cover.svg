@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Esek Arena FPS kapak görseli">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2c44"/>
+      <stop offset="0.5" stop-color="#41597a"/>
+      <stop offset="0.78" stop-color="#c8a97a"/>
+      <stop offset="1" stop-color="#8d6f45"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9ae7c"/>
+      <stop offset="1" stop-color="#7d613c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8a33d" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e8a33d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sky)"/>
+
+  <circle cx="470" cy="150" r="120" fill="url(#glow)"/>
+  <circle cx="470" cy="150" r="26" fill="#f3d9a4" opacity="0.85"/>
+
+  <!-- uzak tepeler -->
+  <path d="M0 236 L88 196 L160 232 L250 188 L330 230 L420 200 L510 236 L600 204 L640 226 L640 360 L0 360 Z" fill="#8b7550" opacity="0.55"/>
+  <path d="M0 258 L70 224 L150 258 L240 220 L330 262 L430 228 L520 260 L610 232 L640 252 L640 360 L0 360 Z" fill="url(#sand)"/>
+
+  <!-- arena duvarı -->
+  <g fill="#5d5344" opacity="0.9">
+    <rect x="0" y="252" width="640" height="16"/>
+    <rect x="24" y="236" width="14" height="18"/>
+    <rect x="86" y="236" width="14" height="18"/>
+    <rect x="148" y="236" width="14" height="18"/>
+    <rect x="210" y="236" width="14" height="18"/>
+    <rect x="272" y="236" width="14" height="18"/>
+    <rect x="334" y="236" width="14" height="18"/>
+    <rect x="396" y="236" width="14" height="18"/>
+    <rect x="458" y="236" width="14" height="18"/>
+    <rect x="520" y="236" width="14" height="18"/>
+    <rect x="582" y="236" width="14" height="18"/>
+  </g>
+
+  <!-- başlık -->
+  <text x="320" y="322" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="6" fill="#f3e9d2">ESEK ARENA</text>
+  <text x="320" y="344" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="9" fill="#e8a33d">FPS</text>
+</svg>
